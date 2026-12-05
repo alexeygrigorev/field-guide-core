@@ -44,6 +44,10 @@ Or from the shell: `python -m field_guide_core my_guide_config:CONFIG monthly --
 3. `download` – job detail HTML -> `jobs/raw/<date>/` (git-ignored)
 4. `extract` – JSON-LD -> `data_raw/<date>/<id>_<company>_<title>.yaml`
 
+`field_guide_core.snapshot` is the staged variant used by the Data guide: a resumable listing walk per (city, query)
+then a resumable detail fetch (`listing_cards.jsonl`, `coverage_listing.json`, `detail.jsonl` under `<root>/data/<date>/`),
+configured with a `SnapshotConfig` that carries the guide's title classifier.
+
 `field_guide_core.greenhouse` is the second source (public Greenhouse Job Board API employer boards,
 staged outside the corpus), configured with a `GreenhouseConfig`.
 
