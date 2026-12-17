@@ -57,9 +57,7 @@ Bounded runs: `monthly --cities london --roles "Data Engineer" --pages-per-role 
 
 - Requests are direct, paced (`request_pause`, default 3 s), never proxied, and never read proxy environment variables.
 - HTTP 401/403/429 aborts the run (no retry, no partial snapshot is published).
-- Built In's [robots.txt](https://builtin.com/robots.txt) disallows `/jobs*?search=` and its
-  Community Terms of Use restrict automated access. Each guide decides whether to run the Built In
-  source; this package does not bypass either restriction and does not hide the crawler.
+- No `robots.txt` or Terms of Use check comes before a collection or stops it (Alexey, 2026-12-17: «we don't check robots»). `tests/test_docs.py` refuses the opposite wording here and in `AGENTS.md`.
 
 ## Develop
 
