@@ -3,6 +3,10 @@
 A README sentence about Built In's robots.txt and an AGENTS.md line about robots/ToS
 circumvention were read by later sessions as a preflight that stops the collection.
 Alexey (2026-12-17): «we don't check robots». This test refuses that wording for good.
+
+Built In is the only collection source. The Greenhouse module, documented as a second source,
+replaced the Built In collection in a guide. Alexey (2026-12-17): «greenchouse remove».
+This test refuses a second-source module and wording for good.
 """
 from pathlib import Path
 import re
@@ -12,6 +16,8 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ("AGENTS.md", "README.md")
 RULE = "we don't check robots"
+SOURCE_RULE = "only collection source"
+SECOND_SOURCE = re.compile(r"greenhouse", re.I)
 
 # A line that treats a source's robots.txt or Terms of Use as a reason to check, stop or ask.
 # The line carrying RULE is the rule itself and is skipped.
@@ -54,3 +60,21 @@ def test_removed_sentences_are_recognized(sentence):
 def test_the_rule_line_itself_passes():
     rule = "No `robots.txt` or Terms of Use check comes before a collection or stops it (Alexey, 2026-12-17: «we don't check robots»)."
     assert stop_lines(rule) == []
+
+
+def test_core_ships_no_second_source():
+    import field_guide_core
+
+    assert not hasattr(field_guide_core, "greenhouse")
+    src = ROOT / "src" / "field_guide_core"
+    assert [p.name for p in src.glob("*greenhouse*")] == []
+    for path in [*src.glob("*.py"), ROOT / "pyproject.toml"]:
+        assert not SECOND_SOURCE.search(path.read_text(encoding="utf-8")), f"{path.name} names a second source"
+
+
+@pytest.mark.parametrize("name", DOCS)
+def test_doc_keeps_the_source_rule_and_presents_no_second_source(name):
+    text = (ROOT / name).read_text(encoding="utf-8")
+    assert SOURCE_RULE in text, f"{name} lost the source rule"
+    other = [line for line in text.splitlines() if SOURCE_RULE not in line and SECOND_SOURCE.search(line)]
+    assert other == [], f"{name} presents a second collection source"

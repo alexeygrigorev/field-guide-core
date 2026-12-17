@@ -1,7 +1,7 @@
 [project]
 name = "field-guide-core"
 version = "0.1.0"
-description = "Shared job-market collector for the Field Guides (Built In listings, Greenhouse boards)"
+description = "Shared job-market collector for the Field Guides (Built In listings)"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

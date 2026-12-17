@@ -1,4 +1,4 @@
-"""Shared job-market collector for the Field Guides (Built In listings, Greenhouse boards)."""
+"""Shared job-market collector for the Field Guides (Built In listings)."""
 from .config import GuideConfig, active, configure
 
 __version__ = "0.1.0"

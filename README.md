@@ -48,9 +48,6 @@ Or from the shell: `python -m field_guide_core my_guide_config:CONFIG monthly --
 then a resumable detail fetch (`listing_cards.jsonl`, `coverage_listing.json`, `detail.jsonl` under `<root>/data/<date>/`),
 configured with a `SnapshotConfig` that carries the guide's title classifier.
 
-`field_guide_core.greenhouse` is the second source (public Greenhouse Job Board API employer boards,
-staged outside the corpus), configured with a `GreenhouseConfig`.
-
 Bounded runs: `monthly --cities london --roles "Data Engineer" --pages-per-role 1`.
 
 ## Access behavior
@@ -58,6 +55,7 @@ Bounded runs: `monthly --cities london --roles "Data Engineer" --pages-per-role 
 - Requests are direct, paced (`request_pause`, default 3 s), never proxied, and never read proxy environment variables.
 - HTTP 401/403/429 aborts the run (no retry, no partial snapshot is published).
 - No `robots.txt` or Terms of Use check comes before a collection or stops it (Alexey, 2026-12-17: «we don't check robots»). `tests/test_docs.py` refuses the opposite wording here and in `AGENTS.md`.
+- Built In is the only collection source. The Greenhouse employer-board module was removed (Alexey, 2026-12-17: «greenhouse? where is it coming from? I needed the usual builtin scrape», «greenchouse remove»). `tests/test_docs.py` refuses a second-source module here and wording here and in `AGENTS.md`.
 
 ## Develop
 
